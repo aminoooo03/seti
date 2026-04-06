@@ -1,0 +1,806 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  english,
+  russian,
+  12pt,
+  a4paper,
+  DIV=11,
+  numbers=noendperiod]{scrreprt}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\usepackage{setspace}
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+
+\ifLuaTeX
+\usepackage[bidi=basic,provide=*]{babel}
+\else
+\usepackage[bidi=default,provide=*]{babel}
+\fi
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+\usepackage[style=gost-numeric,backend=biber,langhook=extras,autolang=other*]{biblatex}
+\addbibresource{bib/cite.bib}
+
+\usepackage[]{csquotes}
+
+\usepackage{indentfirst}
+\usepackage{float}
+\floatplacement{figure}{H}
+\IfFileExists{plex-otf.sty}{
+  %% Full TeXlive
+  \usepackage[
+    % math,
+    RM={Scale=0.94},SS={Scale=0.94},SScon={Scale=0.94},TT={Scale=MatchLowercase,FakeStretch=0.9},
+    DefaultFeatures={Ligatures=Common}
+  ]{plex-otf}
+  % \usepackage[Scale=MatchUppercase]{juliamono}
+}{
+  %% TinyTeX
+  \usepackage{libertine}
+}
+\KOMAoption{captions}{tableheading}
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Содержание}
+\else
+  \newcommand\contentsname{Содержание}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{Список иллюстраций}
+\else
+  \newcommand\listfigurename{Список иллюстраций}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{Список таблиц}
+\else
+  \newcommand\listtablename{Список таблиц}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Рисунок}
+\else
+  \newcommand\figurename{Рисунок}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Таблица}
+\else
+  \newcommand\tablename{Таблица}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Список}
+\newcommand*\listoflistings{\listof{codelisting}{Листинги}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Отчёт по лабораторной работе 7},
+  pdfauthor={Накова Амина},
+  pdflang={ru-RU},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{Отчёт по лабораторной работе 7}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{Получение навыков настройки службы DHCP}
+\author{Накова Амина}
+\date{Invalid Date}
+\begin{document}
+\maketitle
+
+\listoffigures
+\listoftables
+
+\setstretch{1.5}
+\chapter{Цель
+работы}\label{ux446ux435ux43bux44c-ux440ux430ux431ux43eux442ux44b}
+
+Получение навыков настройки службы DHCP на сетевом оборудовании для
+распределения адресов IPv4 и IPv6.
+
+\chapter{Выполнение}\label{ux432ux44bux43fux43eux43bux43dux435ux43dux438ux435}
+
+\section{Создание проекта и построение топологии
+сети}\label{ux441ux43eux437ux434ux430ux43dux438ux435-ux43fux440ux43eux435ux43aux442ux430-ux438-ux43fux43eux441ux442ux440ux43eux435ux43dux438ux435-ux442ux43eux43fux43eux43bux43eux433ux438ux438-ux441ux435ux442ux438}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Запущены GNS3 VM и среда GNS3, после чего создан новый проект
+  лабораторной работы. В рабочем пространстве размещены устройства сети:
+  персональный компьютер (VPCS), коммутатор и маршрутизатор VyOS.
+\item
+  Устройства соединены в соответствии с заданной топологией. Компьютер
+  подключён к коммутатору, который в свою очередь соединён с
+  маршрутизатором. Такая схема позволяет организовать взаимодействие
+  клиентского устройства с маршрутизатором через коммутатор и
+  использовать маршрутизатор в качестве DHCP-сервера.
+\end{enumerate}
+
+\begin{figure}
+
+{\centering \includegraphics[width=0.8\linewidth,height=\textheight,keepaspectratio]{image/1.png}
+
+}
+
+\caption{Топология сети}
+
+\end{figure}%
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  Устройствам заданы имена в соответствии с требованиями лабораторной
+  работы:
+\end{enumerate}
+
+\begin{itemize}
+\tightlist
+\item
+  маршрутизатор --- amina-gw-01,
+\item
+  коммутатор --- amina-sw-01,
+\item
+  клиентский компьютер --- PC1-amima.
+\end{itemize}
+
+Это позволяет однозначно идентифицировать устройства в сети и упрощает
+администрирование сети.
+
+\section{Первичная настройка маршрутизатора
+VyOS}\label{ux43fux435ux440ux432ux438ux447ux43dux430ux44f-ux43dux430ux441ux442ux440ux43eux439ux43aux430-ux43cux430ux440ux448ux440ux443ux442ux438ux437ux430ux442ux43eux440ux430-vyos}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  После установки системы выполнен вход в режим конфигурирования
+  маршрутизатора. В процессе настройки изменены основные параметры
+  системы: имя устройства, доменное имя, а также создан новый
+  пользователь для администрирования маршрутизатора.
+\item
+  После создания нового пользователя конфигурация системы была применена
+  и сохранена. Далее выполнен выход из системы и повторный вход под
+  созданной учётной записью пользователя.
+\end{enumerate}
+
+\begin{figure}
+
+{\centering \includegraphics[width=0.8\linewidth,height=\textheight,keepaspectratio]{image/2.png}
+
+}
+
+\caption{Настройка системных параметров маршрутизатора}
+
+\end{figure}%
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  После входа под новым пользователем был удалён пользователь vyos,
+  установленный по умолчанию. Это позволяет повысить безопасность
+  системы и исключить использование стандартных учётных данных.
+\end{enumerate}
+
+\section{Настройка DHCP-сервера на
+маршрутизаторе}\label{ux43dux430ux441ux442ux440ux43eux439ux43aux430-dhcp-ux441ux435ux440ux432ux435ux440ux430-ux43dux430-ux43cux430ux440ux448ux440ux443ux442ux438ux437ux430ux442ux43eux440ux435}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  На маршрутизаторе выполнена настройка сетевого интерфейса и
+  конфигурации DHCP-сервера. Для интерфейса eth0 был назначен IPv4-адрес
+  10.0.0.1/24, который используется маршрутизатором в качестве шлюза для
+  локальной сети.
+\item
+  Затем настроен DHCP-сервер. Была создана разделяемая сеть с именем
+  amina, для которой указаны доменное имя и адрес DNS-сервера.
+\item
+  Для сети задана подсеть 10.0.0.0/24 и диапазон адресов, который может
+  автоматически выдаваться клиентским устройствам.
+\end{enumerate}
+
+\begin{figure}
+
+{\centering \includegraphics[width=0.8\linewidth,height=\textheight,keepaspectratio]{image/3.png}
+
+}
+
+\caption{Настройка параметров DHCP}
+
+\end{figure}%
+
+Диапазон выдаваемых IP-адресов установлен от 10.0.0.2 до 10.0.0.253.
+Адрес 10.0.0.1 используется маршрутизатором и выполняет роль шлюза и
+DNS-сервера.
+
+\section{Проверка работы
+DHCP-сервера}\label{ux43fux440ux43eux432ux435ux440ux43aux430-ux440ux430ux431ux43eux442ux44b-dhcp-ux441ux435ux440ux432ux435ux440ux430}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  После завершения настройки DHCP-сервера выполнена проверка его
+  состояния. Для этого использованы команды просмотра статистики
+  DHCP-сервера и списка выданных адресов.
+\end{enumerate}
+
+\begin{figure}
+
+{\centering \includegraphics[width=0.8\linewidth,height=\textheight,keepaspectratio]{image/4.png}
+
+}
+
+\caption{Статистика DHCP-сервера}
+
+\end{figure}%
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  На данном этапе DHCP-сервер ещё не выдал IP-адресов клиентским
+  устройствам, поэтому количество активных арендованных адресов равно
+  нулю.
+\end{enumerate}
+
+\section{Получение IP-адреса клиентским
+устройством}\label{ux43fux43eux43bux443ux447ux435ux43dux438ux435-ip-ux430ux434ux440ux435ux441ux430-ux43aux43bux438ux435ux43dux442ux441ux43aux438ux43c-ux443ux441ux442ux440ux43eux439ux441ux442ux432ux43eux43c}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  На клиентском устройстве VPCS выполнена команда получения IP-адреса от
+  DHCP-сервера. Для просмотра процесса обмена сообщениями между клиентом
+  и сервером использована команда ip dhcp -d.
+\end{enumerate}
+
+\begin{figure}
+
+{\centering \includegraphics[width=0.8\linewidth,height=\textheight,keepaspectratio]{image/5.png}
+
+}
+
+\caption{Процесс получения адреса по DHCP}
+
+\end{figure}%
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  В выводе отображается сообщение DHCP Discover, которое клиент
+  отправляет в сеть для поиска DHCP-сервера. В запросе указывается
+  MAC-адрес клиента, а также идентификатор клиента, позволяющий серверу
+  идентифицировать устройство.
+\end{enumerate}
+
+\section{Проверка сетевой конфигурации
+клиента}\label{ux43fux440ux43eux432ux435ux440ux43aux430-ux441ux435ux442ux435ux432ux43eux439-ux43aux43eux43dux444ux438ux433ux443ux440ux430ux446ux438ux438-ux43aux43bux438ux435ux43dux442ux430}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  После получения параметров сети выполнена проверка конфигурации
+  интерфейса клиента при помощи команды show ip.
+\end{enumerate}
+
+\begin{figure}
+
+{\centering \includegraphics[width=0.8\linewidth,height=\textheight,keepaspectratio]{image/6.png}
+
+}
+
+\caption{Проверка сетевой конфигурации клиента}
+
+\end{figure}%
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  Клиентское устройство получило следующие сетевые параметры:
+\end{enumerate}
+
+\begin{itemize}
+\tightlist
+\item
+  IP-адрес: 10.0.0.2/24,
+\item
+  шлюз по умолчанию: 10.0.0.1,
+\item
+  DNS-сервер: 10.0.0.1,
+\item
+  доменное имя: amina.net.
+\end{itemize}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  После этого выполнена проверка сетевой связности с маршрутизатором с
+  помощью команды ping 10.0.0.1 -c 2. Полученные ответы подтверждают
+  корректную настройку сети и доступность маршрутизатора.
+\end{enumerate}
+
+\section{Анализ статистики DHCP после выдачи
+адреса}\label{ux430ux43dux430ux43bux438ux437-ux441ux442ux430ux442ux438ux441ux442ux438ux43aux438-dhcp-ux43fux43eux441ux43bux435-ux432ux44bux434ux430ux447ux438-ux430ux434ux440ux435ux441ux430}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  После получения клиентом IP-адреса на маршрутизаторе повторно выполнен
+  просмотр статистики DHCP-сервера и списка выданных адресов.
+\end{enumerate}
+
+\begin{figure}
+
+{\centering \includegraphics[width=0.8\linewidth,height=\textheight,keepaspectratio]{image/7.png}
+
+}
+
+\caption{Обновлённая статистика DHCP}
+
+\end{figure}%
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  В статистике сервера отображается один активный клиент. В таблице
+  аренды указаны следующие параметры:
+\end{enumerate}
+
+\begin{itemize}
+\tightlist
+\item
+  выданный IP-адрес 10.0.0.2,
+\item
+  MAC-адрес клиентского устройства,
+\item
+  имя клиента VPCS,
+\item
+  время начала аренды и время её окончания.
+\end{itemize}
+
+Это подтверждает корректную работу DHCP-сервера и успешное получение
+адреса клиентским устройством.
+
+\section{Просмотр журнала работы
+DHCP-сервера}\label{ux43fux440ux43eux441ux43cux43eux442ux440-ux436ux443ux440ux43dux430ux43bux430-ux440ux430ux431ux43eux442ux44b-dhcp-ux441ux435ux440ux432ux435ux440ux430}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Для анализа процесса выдачи адреса был просмотрен журнал работы
+  DHCP-сервера.
+\end{enumerate}
+
+\begin{figure}
+
+{\centering \includegraphics[width=0.8\linewidth,height=\textheight,keepaspectratio]{image/8.png}
+
+}
+
+\caption{Журнал DHCP-сервера}
+
+\end{figure}%
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  В журнале зафиксированы этапы взаимодействия клиента и DHCP-сервера:
+\end{enumerate}
+
+\begin{itemize}
+\tightlist
+\item
+  DHCPDISCOVER --- широковещательный запрос клиента на получение
+  IP-адреса,
+\item
+  DHCPOFFER --- предложение адреса сервером,
+\item
+  DHCPREQUEST --- подтверждение запроса клиентом,
+\item
+  DHCPACK --- окончательное подтверждение и выдача адреса сервером.
+\end{itemize}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  Последовательность этих сообщений соответствует стандартному процессу
+  работы протокола DHCP и подтверждает корректное назначение сетевых
+  параметров клиентскому устройству.
+\end{enumerate}
+
+\chapter{Выполнение}\label{ux432ux44bux43fux43eux43bux43dux435ux43dux438ux435-1}
+
+\section{Расширение топологии и подготовка к настройке
+IPv6}\label{ux440ux430ux441ux448ux438ux440ux435ux43dux438ux435-ux442ux43eux43fux43eux43bux43eux433ux438ux438-ux438-ux43fux43eux434ux433ux43eux442ux43eux432ux43aux430-ux43a-ux43dux430ux441ux442ux440ux43eux439ux43aux435-ipv6}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  В существующем проекте рабочее пространство дополнено устройствами для
+  отработки DHCPv6. Добавлены два дополнительных сегмента сети и два
+  хоста Kali Linux CLI, поскольку VPCS не поддерживает DHCPv6.
+\item
+  Устройства размещены и соединены в соответствии с заданной топологией:
+  маршрутизатор \texttt{amina-gw-01} подключён к трём коммутаторам
+  (\texttt{amina-sw-01}, \texttt{amina-sw-02}, \texttt{amina-sw-03}), а
+  клиентские узлы подключены к соответствующим коммутаторам.
+\item
+  Имена устройств приведены к требуемому формату:
+\end{enumerate}
+
+\begin{itemize}
+\tightlist
+\item
+  маршрутизатор --- \texttt{amina-gw-01},
+\item
+  коммутаторы --- \texttt{amina-sw-01}, \texttt{amina-sw-02},
+  \texttt{amina-sw-03},
+\item
+  хосты --- \texttt{PC1-aamina}, \texttt{PC2-amina}, \texttt{PC3-mina}.
+\end{itemize}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{3}
+\tightlist
+\item
+  На соединениях между маршрутизатором \texttt{gw-01} и коммутаторами
+  \texttt{sw-02}, \texttt{sw-03} включён захват трафика для последующего
+  анализа DHCPv6-пакетов и сообщений Router Advertisements.
+\end{enumerate}
+
+\section{Настройка IPv6-адресации на
+маршрутизаторе}\label{ux43dux430ux441ux442ux440ux43eux439ux43aux430-ipv6-ux430ux434ux440ux435ux441ux430ux446ux438ux438-ux43dux430-ux43cux430ux440ux448ux440ux443ux442ux438ux437ux430ux442ux43eux440ux435}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  На маршрутизаторе выполнен переход в режим конфигурирования и
+  настроены IPv6-адреса на интерфейсах, подключённых к сегментам для PC2
+  и PC3:
+\end{enumerate}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{eth1} --- адрес \texttt{2000::1/64},
+\item
+  \texttt{eth2} --- адрес \texttt{2001::1/64}.
+\end{itemize}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  После назначения адресов проверена текущая конфигурация интерфейсов
+  командой просмотра интерфейсов, затем изменения применены и сохранены.
+\end{enumerate}
+
+Назначенные адреса используются маршрутизатором как шлюзы по умолчанию в
+соответствующих IPv6-подсетях: \texttt{2000::/64} и \texttt{2001::/64}.
+
+\section{DHCPv6 без отслеживания
+состояния}\label{dhcpv6-ux431ux435ux437-ux43eux442ux441ux43bux435ux436ux438ux432ux430ux43dux438ux44f-ux441ux43eux441ux442ux43eux44fux43dux438ux44f}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Для сегмента \texttt{eth1} настроены объявления маршрутизатора (RA) с
+  префиксом \texttt{2000::/64} и установлен флаг
+  \texttt{other-config-flag}. Это означает, что адрес хост получает с
+  помощью SLAAC, а дополнительные параметры (например, DNS и доменный
+  поиск) --- через DHCPv6.
+\item
+  Далее добавлена конфигурация DHCPv6-сервера для разделяемой сети
+  \texttt{amina-stateless}. В общих опциях заданы DNS-сервер и домен
+  поиска, необходимые клиенту для настройки разрешения имён.
+\end{enumerate}
+
+В данном режиме DHCPv6 не выдаёт адрес как арендуемый ресурс, а передаёт
+только параметры конфигурации, поэтому наличие подсети в конфигурации
+используется преимущественно как привязка к разделяемой сети и не
+является источником диапазона адресов.
+
+\section{Проверка конфигурации IPv6 на узле
+PC2}\label{ux43fux440ux43eux432ux435ux440ux43aux430-ux43aux43eux43dux444ux438ux433ux443ux440ux430ux446ux438ux438-ipv6-ux43dux430-ux443ux437ux43bux435-pc2}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  На узле \texttt{PC2} выполнена проверка сетевых параметров и таблицы
+  маршрутизации IPv6. Узел получает глобальный IPv6-адрес в сети
+  \texttt{2000::/64} по SLAAC, а также маршрут по умолчанию на
+  link-local адрес маршрутизатора, объявленный через RA.
+\item
+  Выполнена проверка доступности маршрутизатора командой \texttt{ping}
+  по адресу \texttt{2000::1}. Успешные ответы подтверждают корректную
+  IPv6-адресацию и работоспособность маршрутизации в сегменте.
+\end{enumerate}
+
+\section{Получение параметров DHCPv6 на узле PC2 и проверка
+DNS}\label{ux43fux43eux43bux443ux447ux435ux43dux438ux435-ux43fux430ux440ux430ux43cux435ux442ux440ux43eux432-dhcpv6-ux43dux430-ux443ux437ux43bux435-pc2-ux438-ux43fux440ux43eux432ux435ux440ux43aux430-dns}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Для получения только параметров DHCPv6 (без запроса адреса) на узле
+  \texttt{PC2} выполнен запрос DHCPv6 с режимом Stateless. После
+  получения ответов проверен файл конфигурации резолвера, в котором
+  отображаются домен поиска и адрес DNS-сервера.
+\end{enumerate}
+
+В результате узел сохраняет адрес, полученный по SLAAC, а параметры
+\texttt{nameserver} и \texttt{search} формируются по данным, полученным
+через DHCPv6.
+
+\section{Проверка аренды DHCPv6 на маршрутизаторе для
+Stateless-режима}\label{ux43fux440ux43eux432ux435ux440ux43aux430-ux430ux440ux435ux43dux434ux44b-dhcpv6-ux43dux430-ux43cux430ux440ux448ux440ux443ux442ux438ux437ux430ux442ux43eux440ux435-ux434ux43bux44f-stateless-ux440ux435ux436ux438ux43cux430}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  На маршрутизаторе выполнена проверка выданных параметров DHCPv6 через
+  просмотр списка аренд. Для Stateless-конфигурации ожидаемо отсутствует
+  выдача адресов как арендуемых объектов, поэтому список аренд не
+  содержит записей с IPv6-адресами клиентов.
+\end{enumerate}
+
+Такой вывод согласуется с логикой Stateless-режима: адреса формируются
+клиентом самостоятельно, а DHCPv6 обслуживает только дополнительные
+опции.
+
+\section{DHCPv6 с отслеживанием
+состояния}\label{dhcpv6-ux441-ux43eux442ux441ux43bux435ux436ux438ux432ux430ux43dux438ux435ux43c-ux441ux43eux441ux442ux43eux44fux43dux438ux44f}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Для сегмента \texttt{eth2} настроены объявления маршрутизатора (RA) с
+  флагом \texttt{managed-flag}. Это указывает хостам использовать DHCPv6
+  Stateful для получения адреса, при этом SLAAC может оставаться
+  источником дополнительных адресов, но основная адресация должна
+  запрашиваться у DHCPv6-сервера.
+\item
+  Добавлена конфигурация DHCPv6-сервера для разделяемой сети
+  \texttt{amina-stateful} с подсетью \texttt{2001::/64}. Для неё заданы:
+\end{enumerate}
+
+\begin{itemize}
+\tightlist
+\item
+  DNS-сервер \texttt{2001::1},
+\item
+  домен поиска \texttt{amina.net},
+\item
+  диапазон выдаваемых адресов \texttt{2001::100\ –\ 2001::199}.
+\end{itemize}
+
+\begin{figure}
+
+{\centering \includegraphics[width=0.8\linewidth,height=\textheight,keepaspectratio]{17.png}
+
+}
+
+\caption{Настройка RA managed-flag и DHCPv6 Stateful}
+
+\end{figure}%
+
+Таким образом, в Stateful-режиме DHCPv6 становится источником адреса и
+ведёт учёт выданных значений через механизм аренды.
+
+\section{Проверка сетевой конфигурации на узле PC3 и получение адреса по
+DHCPv6}\label{ux43fux440ux43eux432ux435ux440ux43aux430-ux441ux435ux442ux435ux432ux43eux439-ux43aux43eux43dux444ux438ux433ux443ux440ux430ux446ux438ux438-ux43dux430-ux443ux437ux43bux435-pc3-ux438-ux43fux43eux43bux443ux447ux435ux43dux438ux435-ux430ux434ux440ux435ux441ux430-ux43fux43e-dhcpv6}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  На узле \texttt{PC3} выполнена проверка IPv6-адресации и маршрутов до
+  получения арендуемого адреса. Далее запущен DHCPv6-клиент, который
+  запросил адрес у DHCPv6-сервера в соответствии с RA-флагом
+  \texttt{managed-flag}.
+\item
+  В выводе DHCPv6-клиента отображается получение адреса из выделенного
+  диапазона, а также параметры времени жизни, что соответствует
+  Stateful-механизму.
+\end{enumerate}
+
+\section{Проверка связности и DNS на узле
+PC3}\label{ux43fux440ux43eux432ux435ux440ux43aux430-ux441ux432ux44fux437ux43dux43eux441ux442ux438-ux438-dns-ux43dux430-ux443ux437ux43bux435-pc3}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  После получения адреса повторно проверена таблица маршрутизации IPv6 и
+  выполнен \texttt{ping} до шлюза \texttt{2001::1}. Успешные ответы
+  подтверждают корректность выдачи адреса, настройку маршрута по
+  умолчанию и доступность маршрутизатора.
+\item
+  Дополнительно проверена конфигурация DNS. В файле резолвера
+  присутствуют домен поиска \texttt{amina.net} и DNS-сервер
+  \texttt{2001::1}, что подтверждает передачу параметров через DHCPv6.
+\end{enumerate}
+
+\section{Анализ захваченного трафика DHCPv6 и
+RA}\label{ux430ux43dux430ux43bux438ux437-ux437ux430ux445ux432ux430ux447ux435ux43dux43dux43eux433ux43e-ux442ux440ux430ux444ux438ux43aux430-dhcpv6-ux438-ra}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  В захваченном трафике для сегмента Stateless фиксируются сообщения RA,
+  содержащие префикс \texttt{2000::/64} и установленный флаг
+  \texttt{other-config-flag}. Это обеспечивает автоконфигурацию адреса
+  по SLAAC и указывает хосту использовать DHCPv6 только для получения
+  «прочих» параметров.
+\item
+  Также в трафике DHCPv6 Stateless наблюдается обмен сообщениями,
+  направленный на получение параметров конфигурации, при этом
+  отсутствуют события выделения адреса как арендуемого ресурса. Это
+  согласуется с отсутствием записей в списке DHCPv6 leases на
+  маршрутизаторе.
+\item
+  В сегменте Stateful, помимо RA с \texttt{managed-flag}, наблюдается
+  полный цикл DHCPv6-обмена для выдачи адреса: клиент инициирует запрос,
+  сервер предлагает/подтверждает выделение адреса из диапазона
+  \texttt{2001::100–2001::199}, после чего клиент настраивает интерфейс
+  и использует маршрутизатор как шлюз и DNS-сервер.
+\end{enumerate}
+
+\chapter{Заключение}\label{ux437ux430ux43aux43bux44eux447ux435ux43dux438ux435}
+
+В ходе выполнения лабораторной работы были изучены принципы адресации
+IPv4 и IPv6, а также механизмы автоматической настройки сетевых
+параметров с использованием протоколов DHCP и DHCPv6. В процессе работы
+была создана и настроена лабораторная сеть в среде GNS3 с использованием
+маршрутизатора VyOS и клиентских узлов.
+
+Была выполнена настройка DHCP-сервера для IPv4, обеспечивающего
+автоматическую выдачу адресов и сетевых параметров клиентским
+устройствам. Проведена проверка получения IP-адреса, маршрута по
+умолчанию и DNS-сервера, а также подтверждена корректность сетевого
+взаимодействия с маршрутизатором.
+
+Кроме того, была выполнена настройка DHCPv6 в двух режимах работы: без
+отслеживания состояния (Stateless) и с отслеживанием состояния
+(Stateful). Для каждого режима проведена проверка конфигурации
+клиентских узлов, полученных сетевых параметров и работоспособности
+сети. Также выполнен анализ статистики DHCP-сервера и журналов работы
+службы.
+
+В результате работы были закреплены практические навыки настройки
+автоматической адресац
+
+
+\printbibliography
+
+
+
+\end{document}
